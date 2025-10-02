@@ -1,0 +1,47 @@
+-- 2.
+SELECT nev
+FROM diakok
+WHERE telepules = 'Barnamalom';
+
+-- 3.
+SELECT datum, terem, orasorszam
+FROM orak
+WHERE targy = 'angol'
+ORDER BY datum ASC, orasorszam ASC;
+
+-- 4.
+SELECT csoport, targy, datum
+FROM orak
+WHERE csoport LIKE '9%' AND targy IN ('matematika', 'fizika')
+ORDER BY targy ASC;
+
+-- 5.
+SELECT telepules, COUNT(*) AS letszam
+FROM diakok
+GROUP BY telepules
+ORDER BY letszam DESC;
+-- 6.
+SELECT DISTINCT targy
+FROM orak
+ORDER BY targy ASC;
+
+-- 7.
+SELECT d.nev, d.email, d.telefon
+FROM diakok d
+JOIN kapcsolo k ON d.id = k.diakid
+JOIN orak o ON k.oraid = o.id
+WHERE o.tanar = 'Angol Anna' AND o.datum = '2028-11-10';
+ 
+-- 8.
+SELECT nev
+FROM diakok
+WHERE telepules = (SELECT telepules FROM diakok WHERE nev = 'Majer Melinda')
+AND nev != 'Majer Melinda';
+
+--9
+SELECT datum, csoport, targy, ferohely - COUNT(k.id) AS szabad
+FROM orak o
+LEFT JOIN kapcsolo k ON o.id = k.oraid
+GROUP BY o.id
+HAVING szabad > 0
+ORDER BY szabad DESC;
